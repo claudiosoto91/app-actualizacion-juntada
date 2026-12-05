@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand-primary: #E52421;
+  --brand-primary-hover: #C91D1A;
+  --brand-primary-soft: rgba(229, 36, 33, 0.12);
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-syncro-ink: #101014;
+  --color-syncro-surface: #F8F6F4;
+  --color-syncro-canvas: #FFFFFF;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #101014;
+  }
+
+  html.dark body {
+    background-color: #0B0B0F;
+    color: #F3F4F6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  html.dark select option {
+    background-color: #16161D;
+    color: #F3F4F6;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes syncroBrandIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-syncro-brand-in {
+  animation: syncroBrandIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+@keyframes bt-backdrop-settle {
+  0% {
+    opacity: 0.18;
+    transform: scale(1.09);
+  }
+  100% {
+    opacity: 0.68;
+    transform: scale(1);
+  }
+}
+
+@keyframes bt-logo-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.64) rotate(-18deg);
+    filter: blur(10px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03) rotate(1deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes bt-logo-halo {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  40% {
+    opacity: 0.85;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.52);
+  }
+}
+
+@keyframes bt-halo-ring-settle {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bt-word-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(115%);
+    filter: blur(8px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+    filter: blur(0px);
+  }
+}
+
+@keyframes bt-brand-sheen {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(300%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bt-rule-expand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes bt-chrome-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-bt-backdrop {
+  animation: bt-backdrop-settle 3.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-bt-logo {
+  animation: bt-logo-entrance 2.3s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  will-change: transform, opacity, filter;
+}
+
+.animate-bt-halo {
+  animation: bt-logo-halo 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+  will-change: transform, opacity;
+}
+
+.animate-bt-halo-settle {
+  animation: bt-halo-ring-settle 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+  will-change: transform, opacity;
+}
+
+.animate-bt-word-1 {
+  animation: bt-word-rise 2.0s cubic-bezier(0.16, 1, 0.3, 1) 0.85s both;
+  will-change: transform, opacity, filter;
+}
+
+.animate-bt-word-2 {
+  animation: bt-word-rise 2.1s cubic-bezier(0.16, 1, 0.3, 1) 1.3s both;
+  will-change: transform, opacity, filter;
+}
+
+.animate-bt-sheen {
+  animation: bt-brand-sheen 2.0s cubic-bezier(0.25, 0.46, 0.45, 0.94) 2.6s both;
+  will-change: transform, opacity;
+}
+
+.animate-bt-rule {
+  transform-origin: left center;
+  animation: bt-rule-expand 1.8s cubic-bezier(0.16, 1, 0.3, 1) 1.9s both;
+  will-change: transform, opacity;
+}
+
+.animate-bt-chrome {
+  animation: bt-chrome-fade 1.3s cubic-bezier(0.16, 1, 0.3, 1) 2.2s both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-syncro-brand-in,
+  .animate-bt-backdrop,
+  .animate-bt-logo,
+  .animate-bt-halo-settle,
+  .animate-bt-word-1,
+  .animate-bt-word-2,
+  .animate-bt-rule,
+  .animate-bt-chrome {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .animate-bt-backdrop {
+    opacity: 0.68;
+  }
+  .animate-bt-halo,
+  .animate-bt-sheen {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  html.dark,
+  body,
+  html.dark body {
+    background: #ffffff !important;
+    color: #101014 !important;
+  }
+}
